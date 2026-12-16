@@ -1,0 +1,15 @@
+
+load("//anybuild/tools:python.bzl", "python_build", "python_config", "python_serve")
+
+config = python_config(
+    schema = 1,
+    python_main_file = "server.py",
+    python_version = "3.13",
+    commands = {
+        "start": "python server.py --port $PORT",
+    },
+)
+
+build = python_build(config)
+
+python_serve(config, build, name = "reVCDOS")
